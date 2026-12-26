@@ -1,0 +1,32 @@
+main{max-width:1500px;margin:auto;padding:48px 6%}
+h1{font-size:clamp(36px,4.5vw,70px);line-height:1.1;margin:14px 0 32px;overflow-wrap:anywhere}
+h1 span,b{color:#ff493e}
+#leave{height:40px;font-size:11px}
+.feature,.panel{display:block;border:1px solid #333;border-radius:5px;padding:28px;background:#171718}
+.feature{background:linear-gradient(90deg,#100909 14%,#100909 39%,transparent 76%),url(photos/live.jpg) right top / 62% auto no-repeat,#100909;padding:38px}
+.feature h2{margin:20px 0 0}
+.feature .primary{width:190px;height:45px;margin-top:24px}
+small{font:bold 12px Arial;letter-spacing:2px;color:#ff6259}
+small,b{text-transform:uppercase}
+b{float:right;font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.tiles .panel{display:flex;flex-direction:column;justify-content:flex-end;letter-spacing:0;text-transform:none}
+.tiles small{margin-bottom:auto;min-height:76px}
+.tiles svg{max-height:64px;margin:-30px 0 12px;width:100%}
+.tiles .panel:hover{border-color:var(--red)}
+article p,.tiles p{margin:8px 0 0;font-size:16px}
+.detail h3{margin-top:24px}
+.detail dl{max-width:550px}
+#back{margin-top:16px}
+@media(max-width:850px){
+.tiles{grid-template-columns:1fr}
+.tiles small{min-height:42px}
+.tiles svg{margin:0 0 10px}
+.feature{background-size:cover,cover;background-position:center,right top;padding:20px}
+.feature h2{font-size:34px}
+.feature p{font-size:14px}
+main{padding:32px 5%}
+.panel{padding:19px}
+#leave{padding:0 12px}
+}
+@media(min-width:851px) and (max-width:1050px){.feature{background-size:cover,62% auto;background-position:center,right top}}
