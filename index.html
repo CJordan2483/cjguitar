@@ -8,7 +8,7 @@
 <body id="home">
 <header>
 <a href="#home" class="brand" aria-label="CJ Guitar home"><svg viewBox="0 0 55 58" aria-hidden="true"><path fill="currentColor" d="M3 10Q9 1 28 2T53 12Q56 28 32 54Q27 59 22 53Q-3 24 3 10"/><path fill="#090909" d="M30 6L12 31H24L20 48L43 20H30L37 6Z"/></svg>CJ GUITAR</a>
-<nav><a href="#method">Method</a><a href="#lessons">Roadmap</a><a href="#pricing">Pricing</a><a href="#about">About CJ</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<nav><a href="#method">Method</a><a href="#lessons">Roadmap</a><a href="#pricing">Pricing</a><a href="#about">About CJ</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
 <button class="metro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H8L3 21H21L18 11M5 15H19M11 15L21 2M16 4L21 8" stroke="currentColor" stroke-width="2" fill="none"/></svg>Metronome</button>
 <div class="account"><button id="signin">Sign in</button><button class="primary" id="signup">Sign up</button></div>
 </header>
@@ -61,7 +61,13 @@
 <div><div class="tag">About CJ</div><h2>CJ Jordan</h2>
 <p>I’m CJ Jordan. I play guitar and I’ve been teaching for over ten years.</p>
 <p>Maybe you want to play shows. Maybe you just want to crank up your amp and play punk riffs at home. Either way, I want to help you play the music you love.</p>
-<a class="inline" href="#gallery">On stage ↓</a></div>
+<a class="inline" href="#videos">Watch me play ↓</a></div>
+</section>
+<section id="videos">
+<div class="tag">Video archive</div>
+<div class="row"><h2>Live &amp; covers</h2>
+<a class="inline" href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener">YouTube · @RunOut1724 ↗</a></div>
+<div id="clips"></div>
 </section>
 <section id="gallery"><div class="tag">Gallery</div><h2>On stage</h2><div id="photos"></div></section>
 <section id="contact" class="columns">
@@ -81,7 +87,13 @@
 </form>
 </section>
 </main>
-<footer>CJ Guitar &nbsp; / &nbsp; CJ Jordan <a href="#home">Back to top ↑</a></footer>
+<footer>CJ Guitar <a href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener">YouTube ↗</a><a href="#home">Back to top ↑</a></footer>
+<dialog id="cinema" aria-labelledby="clipTitle">
+<button type="button" class="close" aria-label="Close video">×</button>
+<h3 id="clipTitle"></h3>
+<video controls playsinline preload="none"></video>
+<p role="status" hidden>Playback failed. <a class="inline" href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener">Visit CJ on YouTube ↗</a></p>
+</dialog>
 <dialog id="practice" aria-labelledby="title">
 <button class="close" aria-label="Close">×</button><div class="tag" id="label">Practice tool</div><h2 id="title">Metronome</h2>
 <p id="instruction">Four beats per bar. Listen for the higher click on beat one.</p>
@@ -91,7 +103,7 @@
 <button id="play" class="primary">Start click</button>
 
 </dialog>
-<dialog id="viewer" aria-label="Stage gallery"><button class="close" aria-label="Close">×</button><img alt=""><div class="row"><button aria-label="Previous photo">←</button><span></span><button aria-label="Next photo">→</button></div></dialog>
+<dialog id="viewer" aria-label="Stage gallery"><button class="close" aria-label="Close">×</button><div id="frame"><img alt=""></div><div class="row"><button aria-label="Previous photo">←</button><span></span><button aria-label="Next photo">→</button></div></dialog>
 <dialog id="access" aria-labelledby="accessTitle">
 <button class="close" aria-label="Close">×</button>
 <div class="tag">Layout preview</div>

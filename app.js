@@ -43,11 +43,24 @@ const photos=[
   ['funhouse','CJ with the band on stage'],
   ['pirate','Outdoor gig in pirate gear'],
   ['black','CJ down on one knee with a black guitar'],
-  ['salute','CJ giving the camera the finger']
+  ['salute','CJ giving the camera the finger'],
+  ['duet','CJ and the bassist side by side under blue stage lights'],
+  ['spotlight','CJ playing under red and blue spotlights'],
+  ['flag','The band playing on stage in front of an American flag'],
+  ['jerseys','Two guitarists in football jerseys'],
+  ['jersey-solo','CJ leaning toward the audience with his guitar'],
+  ['marshall','CJ playing beside a Marshall amp'],
+  ['wave','CJ raising a hand beside the drum kit'],
+  ['fastlane','CJ playing at Fastlane · Jessica Eve Photography'],
+  ['fastlane-lead','CJ looking down the fretboard at Fastlane · Jessica Eve Photography'],
+  ['bass','Black and white close-up of CJ and the bassist'],
+  ['blue','CJ smiling under blue and red lights'],
+  ['red','CJ playing in profile under red lights']
 ]
 let index=0
 function show(i){
   index=(i+photos.length)%photos.length
+  $('#frame').classList.toggle('phone',photos[index][0].startsWith('fastlane'))
   $('#viewer img').src='photos/'+photos[index][0]+'.jpg'
   $('#viewer img').alt=photos[index][1]
   $('#viewer span').textContent=(index+1)+' / '+photos.length
@@ -55,6 +68,7 @@ function show(i){
 }
 photos.forEach(([file,alt],i)=>{
   const button=document.createElement('button')
+  if(file.startsWith('fastlane')) button.className='phone'
   button.innerHTML='<img loading="lazy" src="photos/'+file+'.jpg" alt="'+alt+'">'
   button.onclick=()=>show(i)
   $('#photos').append(button)
@@ -139,4 +153,44 @@ inquiry.onsubmit=async event=>{
   } finally {
     send.disabled=false
   }
+}
+
+// A poster is the only media fetched until someone selects a recording.
+const clips=[
+  ['trooper','The Trooper','Iron Maiden · Live','4:16'],
+  ['sweet-child','Sweet Child O’ Mine','Guns N’ Roses · Live solo','1:00'],
+  ['beast','The Number of the Beast','Iron Maiden · Live','4:45'],
+  ['aces-high','Aces High','Iron Maiden · Live','4:50'],
+  ['powerslave-boston','Powerslave solos','Hard Rock Boston · Live','1:14'],
+  ['hallowed','Hallowed Be Thy Name','Iron Maiden · Live','7:32'],
+  ['shook-me','You Shook Me All Night Long','AC/DC · Live','2:30'],
+  ['clairvoyant','The Clairvoyant','Iron Maiden · Live solo','0:31'],
+  ['powerslave-episode','Powerslave solo','CJ Covers All the Maiden · Ep. 1','3:19']
+]
+const cinema=$('#cinema')
+const player=$('#cinema video')
+const playbackError=$('#cinema p')
+player.onerror=()=>{if(cinema.open) playbackError.hidden=false}
+cinema.onclose=()=>{
+  player.pause()
+  player.removeAttribute('src')
+  player.load()
+}
+for(const [slug,title,detail,time] of clips){
+  const card=document.createElement('button')
+  card.className='clip'
+  card.setAttribute('aria-haspopup','dialog')
+  card.innerHTML=`<span class="still"><img loading="lazy" src="posters/${slug}.jpg" alt=""><span>${time}</span></span><span class="name">${title}</span><small>${detail}</small>`
+  card.onclick=()=>{
+    stop()
+    playbackError.hidden=true
+    $('#clipTitle').textContent=title
+    player.poster='posters/'+slug+'.jpg'
+    player.src='videos/'+slug+'.mp4'
+    cinema.showModal()
+    player.play().catch(error=>{
+      if(cinema.open && error.name==='NotSupportedError') playbackError.hidden=false
+    })
+  }
+  $('#clips').append(card)
 }
