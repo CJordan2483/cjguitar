@@ -210,3 +210,35 @@ filters.forEach((button,choice)=>{
     })
   }
 })
+
+// Keep the independent Formspree signup available if the widget is blocked.
+const widget = $('.ml-embedded')
+if (widget) {
+  const fallback = $('#newsletter')
+  const observer = new MutationObserver(() => {
+    if (!widget.querySelector('form input[type=email]') || fallback.contains(document.activeElement) ||
+        fallback.elements.email.value || fallback.elements.firstName.value ||
+        fallback.querySelector('[role=status]').textContent) return
+    const email = widget.querySelector('input[type=email]')
+    email.setAttribute('aria-label','Email')
+    email.required = true
+    const firstName = widget.querySelector('[name="fields[name]"]')
+    if (firstName) {
+      firstName.placeholder = 'First name (optional)'
+      firstName.setAttribute('aria-label',firstName.placeholder)
+    }
+    const submit = widget.querySelector('button.primary')
+    if (submit) submit.textContent = 'Join the list →'
+    fallback.hidden = true
+    widget.hidden = false
+    observer.disconnect()
+  })
+  widget.hidden = true
+  observer.observe(widget, {subtree:true, childList:true})
+  window.ml = window.ml || function(){(window.ml.q = window.ml.q || []).push(arguments)}
+  window.ml('account', '2890978')
+  const script = document.createElement('script')
+  script.src = 'https://assets.mailerlite.com/js/universal.js'
+  script.async = true
+  document.head.append(script)
+}
