@@ -117,28 +117,35 @@ $('#demo').onsubmit=e=>{
 access.onclose=()=>$('#demo').reset()
 
 const inquiry = $('#inquiry')
-const send = inquiry.querySelector('button')
-const statusLine = inquiry.querySelector('[role=status]')
 const message = inquiry.elements.message
 message.oninput=()=>message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.')
-inquiry.onsubmit=async event=>{
-  event.preventDefault()
-  if(send.disabled) return
-  send.disabled=true
-  statusLine.textContent='Sending…'
-  try {
-    const response=await fetch(inquiry.action,{
-      method:'POST', body:new FormData(inquiry),
-      headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000)
-    })
-    const result=await response.json()
-    if(!response.ok || result.ok===false || result.errors?.length) throw Error()
-    inquiry.reset()
-    statusLine.textContent='Thanks! Your message was submitted.'
-  } catch {
-    statusLine.textContent='Couldn’t confirm delivery. Your message is still here. Try again or email CJ directly.'
-  } finally {
-    send.disabled=false
+connectForm(inquiry, 'Thanks! Your message was submitted.',
+  'Couldn’t confirm delivery. Your message is still here. Try again or email CJ directly.')
+connectForm($('#newsletter'), 'Thanks for joining the CJ Guitar mailing list!',
+  'Couldn’t confirm signup. Please try again.')
+
+function connectForm(form, success, failure) {
+  const send = form.querySelector('button')
+  const statusLine = form.querySelector('[role=status]')
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    if(send.disabled) return
+    send.disabled=true
+    statusLine.textContent='Sending…'
+    try {
+      const response=await fetch(form.action,{
+        method:'POST', body:new FormData(form),
+        headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000)
+      })
+      const result=await response.json()
+      if(!response.ok || result.ok===false || result.errors?.length) throw Error()
+      form.reset()
+      statusLine.textContent=success
+    } catch {
+      statusLine.textContent=failure
+    } finally {
+      send.disabled=false
+    }
   }
 }
 

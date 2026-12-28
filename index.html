@@ -89,18 +89,22 @@
 </form>
 </section>
 <section id="mailing-list" class="columns" aria-labelledby="updates">
-<div><div class="tag">Mailing list · Coming soon</div>
+<div><div class="tag">Mailing list</div>
 <h2 id="updates">Stay in the loop</h2>
 <p>Get updates when I post new lessons and live videos.</p></div>
-<form id="newsletter" aria-describedby="list-note">
-<fieldset disabled>
+<form id="newsletter" action="https://formspree.io/f/mqpbnegn" method="post" aria-describedby="list-note">
+<fieldset>
+<input type="hidden" name="subject" value="CJ Guitar mailing list signup">
+<input type="hidden" name="optIn" value="CJ Guitar lesson and live video emails">
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
 <div class="pair">
 <label>First name (optional)<input name="firstName" autocomplete="given-name" maxlength="60"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 </div>
 <button class="primary" type="submit">Join the list →</button>
 </fieldset>
-<p id="list-note">Mailing list signup isn’t open yet.</p>
+<p id="list-note">By joining, you agree to receive CJ Guitar emails about lessons and live videos.</p>
+<p role="status"></p>
 </form>
 </section>
 </main>
@@ -133,5 +137,5 @@
 </form>
 <button class="inline" id="switchMode">Sign in</button>
 </dialog>
-<script src="app.js"></script>
+<script src="app.js?v=signup1"></script>
 </body></html>
