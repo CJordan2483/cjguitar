@@ -121,23 +121,9 @@ const send = inquiry.querySelector('button')
 const statusLine = inquiry.querySelector('[role=status]')
 const message = inquiry.elements.message
 message.oninput=()=>message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.')
-const automaticDelivery=inquiry.hasAttribute('action') && location.protocol==='https:'
-send.disabled=false
-if(automaticDelivery){
-  send.textContent='Send to CJ →'
-  statusLine.textContent=''
-}
 inquiry.onsubmit=async event=>{
   event.preventDefault()
   if(send.disabled) return
-  if(!automaticDelivery){
-    const fields=new FormData(inquiry)
-    const body=[fields.get('message').trim(),'',fields.get('name').trim(),fields.get('email')].join('\n').replace(/\r?\n/g,'\r\n')
-    const recipient=$('#contactEmail')
-    statusLine.textContent='Press Send in your email app. If it didn’t open, copy your message to '+recipient.textContent+'.'
-    location.href=recipient.href+'?subject=CJ%20Guitar%20inquiry&body='+encodeURIComponent(body)
-    return
-  }
   send.disabled=true
   statusLine.textContent='Sending…'
   try {
@@ -145,11 +131,12 @@ inquiry.onsubmit=async event=>{
       method:'POST', body:new FormData(inquiry),
       headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000)
     })
-    if(!response.ok || !(await response.json()).ok) throw Error()
+    const result=await response.json()
+    if(!response.ok || result.ok===false || result.errors?.length) throw Error()
     inquiry.reset()
     statusLine.textContent='Thanks! Your message was submitted.'
   } catch {
-    statusLine.textContent='Couldn’t confirm delivery. Your message is still here. Please try again.'
+    statusLine.textContent='Couldn’t confirm delivery. Your message is still here. Try again or email CJ directly.'
   } finally {
     send.disabled=false
   }

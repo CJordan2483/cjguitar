@@ -66,7 +66,7 @@
 <section id="videos">
 <div class="tag">Video archive</div>
 <div class="row"><h2>Live &amp; covers</h2>
-<a class="inline" href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener">YouTube · @RunOut1724 ↗</a></div>
+<a class="inline" href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener noreferrer">YouTube · @RunOut1724 ↗</a></div>
 <div id="clips"></div>
 </section>
 <section id="gallery"><div class="tag">Gallery</div><h2>On stage</h2><div id="photos"></div></section>
@@ -76,23 +76,40 @@
 <p>Got a riff you can’t get past? Tell me the song, the artist and where you get stuck. A timestamp helps.</p>
 <p>Questions about the method or private lessons? Send those my way, too.</p>
 <a class="inline" id="contactEmail" href="mailto:cjguitar2483@gmail.com">cjguitar2483@gmail.com</a></div>
-<form id="inquiry" method="post">
+<form id="inquiry" action="https://formspree.io/f/xoewrjlv" method="post">
+<input type="hidden" name="subject" value="CJ Guitar website inquiry">
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
 <div class="pair">
 <label>Your name<input name="name" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
 </div>
 <label>Message<textarea name="message" rows="5" required maxlength="3000" placeholder="What do you want to play?"></textarea></label>
-<button type="submit" class="primary" disabled>Open email draft →</button>
-<p role="status">Review the draft and press Send in your email app.</p>
+<button type="submit" class="primary">Send to CJ →</button>
+<p role="status">Sent through Formspree. This won’t sign you up for emails.</p>
+</form>
+</section>
+<section id="mailing-list" class="columns" aria-labelledby="updates">
+<div><div class="tag">Mailing list · Coming soon</div>
+<h2 id="updates">Stay in the loop</h2>
+<p>Get updates when I post new lessons and live videos.</p></div>
+<form id="newsletter" aria-describedby="list-note">
+<fieldset disabled>
+<div class="pair">
+<label>First name (optional)<input name="firstName" autocomplete="given-name" maxlength="60"></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+</div>
+<button class="primary" type="submit">Join the list →</button>
+</fieldset>
+<p id="list-note">Mailing list signup isn’t open yet.</p>
 </form>
 </section>
 </main>
-<footer>CJ Guitar <a href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener">YouTube ↗</a><a href="#home">Back to top ↑</a></footer>
+<footer>CJ Guitar <a href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="#home">Back to top ↑</a></footer>
 <dialog id="cinema" aria-labelledby="clipTitle">
 <button type="button" class="close" aria-label="Close video">×</button>
 <h3 id="clipTitle"></h3>
 <video controls playsinline preload="none"></video>
-<p role="status" hidden>Playback failed. <a class="inline" href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener">Visit CJ on YouTube ↗</a></p>
+<p role="status" hidden>Playback failed. <a class="inline" href="https://www.youtube.com/@RunOut1724" target="_blank" rel="noopener noreferrer">Visit CJ on YouTube ↗</a></p>
 </dialog>
 <dialog id="practice" aria-labelledby="title">
 <button class="close" aria-label="Close">×</button><div class="tag" id="label">Practice tool</div><h2 id="title">Metronome</h2>

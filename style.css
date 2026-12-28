@@ -125,15 +125,15 @@ header .brand svg{height:28px}
 dl{font-size:14px}
 }
 
-#inquiry .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#inquiry label{display:block;font:bold 13px Arial;margin-bottom:20px;min-width:0}
-#inquiry input,#inquiry textarea{display:block;width:100%;background:#161617;border:1px solid #494949;border-radius:3px;padding:13px;margin-top:9px;font:16px/1.4 Arial;resize:vertical}
-#inquiry :focus-visible{outline:2px solid #ff6458;outline-offset:2px}
-#inquiry button:disabled{cursor:default;background:#484848}
-#inquiry p{font-size:14px;margin:14px 0}
+:is(#inquiry,#newsletter) .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+:is(#inquiry,#newsletter) label{display:block;font:bold 13px Arial;margin-bottom:20px;min-width:0}
+:is(#inquiry,#newsletter) input,:is(#inquiry,#newsletter) textarea{display:block;width:100%;background:#161617;border:1px solid #494949;border-radius:3px;padding:13px;margin-top:9px;font:16px/1.4 Arial;resize:vertical}
+:is(#inquiry,#newsletter) :focus-visible{outline:2px solid #ff6458;outline-offset:2px}
+:is(#inquiry,#newsletter) button:disabled{cursor:default;background:#484848}
+:is(#inquiry,#newsletter) p{font-size:14px;margin:14px 0}
 @media(max-width:1280px){#home header nav{gap:1vw}}
 @media(max-width:550px){
-#inquiry .pair{grid-template-columns:1fr;gap:0}
+:is(#inquiry,#newsletter) .pair{grid-template-columns:1fr;gap:0}
 #home nav a{letter-spacing:0;font-size:clamp(8px,2.45vw,11px)}
 }
 #contactEmail{text-transform:none;letter-spacing:0;font-size:16px;overflow-wrap:anywhere}
@@ -165,3 +165,8 @@ dl{font-size:14px}
   #home nav a{font-size:clamp(8px,2.32vw,11px);letter-spacing:0}
 }
 @media(max-width:370px){#home header{padding-inline:3%}#home nav a{font-size:7.8px}}
+
+#mailing-list{background:#101011}
+#newsletter fieldset{border:0;padding:0;margin:0;min-width:0}
+#newsletter button:disabled{color:#ddd}
+#inquiry [hidden]{display:none}
