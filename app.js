@@ -66,7 +66,7 @@ function show(i){
   $('#viewer span').textContent=(index+1)+' / '+photos.length
   if(!viewer.open) viewer.showModal()
 }
-photos.forEach(([file,alt],i)=>{
+if($("#photos")) photos.forEach(([file,alt],i)=>{
   const button=document.createElement('button')
   if(file.startsWith('fastlane')) button.className='phone'
   button.innerHTML='<img loading="lazy" src="photos/'+file+'.jpg" alt="'+alt+'">'
@@ -84,16 +84,24 @@ function navigate(){
   const cards=[...document.querySelectorAll('#cards a')]
   const active=cards.find(a=>a.hash===location.hash)
   const preview=$('#preview')
+  if(!preview) return
   preview.hidden=!active
   for(const card of cards) card.setAttribute('aria-expanded',String(card===active))
   if(active){
+    const goals={
+      beginner:'Choose your first riff and the part you want to play.',
+      intermediate:'Find the transition that stops you playing straight through.',
+      advanced:'Pick a solo and pinpoint the phrase you want to nail.',
+      shows:'Choose the songs you want to play in a live set.'
+    }
+    preview.querySelector('h3').nextElementSibling.querySelector('p').textContent=goals[active.hash.slice(1)]
     preview.querySelector('h3').textContent=active.querySelector('.name').textContent
     preview.focus({preventScroll:true})
     preview.scrollIntoView({block:'nearest'})
   } else if(location.hash){
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(active?'#lessons':location.hash)))
+
 }
 window.onhashchange=navigate
 navigate()
@@ -117,6 +125,7 @@ $('#demo').onsubmit=e=>{
 access.onclose=()=>$('#demo').reset()
 
 const inquiry = $('#inquiry')
+if(inquiry){
 const message = inquiry.elements.message
 message.oninput=()=>message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.')
 connectForm(inquiry, 'Thanks! Your message was submitted.',
@@ -124,6 +133,7 @@ connectForm(inquiry, 'Thanks! Your message was submitted.',
 connectForm($('#newsletter'), 'Thanks for joining the CJ Guitar mailing list!',
   'Couldn’t confirm signup. Please try again.')
 
+}
 function connectForm(form, success, failure) {
   const send = form.querySelector('button')
   const statusLine = form.querySelector('[role=status]')
@@ -170,7 +180,7 @@ cinema.onclose=()=>{
   player.removeAttribute('src')
   player.load()
 }
-for(const [slug,title,detail,time] of clips){
+if($("#clips")) for(const [slug,title,detail,time] of clips){
   const card=document.createElement('button')
   card.className='clip'
   card.setAttribute('aria-haspopup','dialog')
@@ -188,3 +198,15 @@ for(const [slug,title,detail,time] of clips){
   }
   $('#clips').append(card)
 }
+
+$('[data-practice]')?.addEventListener('click',()=>$('.metro').click())
+const filters=document.querySelectorAll('.filters button')
+filters.forEach((button,choice)=>{
+  button.onclick=()=>{
+    filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+    document.querySelectorAll('.clip').forEach((card,i)=>{
+      const solo=/solo/i.test(clips[i][1]+' '+clips[i][2])
+      card.hidden=choice===1 ? solo : choice===2 && !solo
+    })
+  }
+})
